@@ -1,6 +1,6 @@
 # httpc
 
-[![CI](https://github.com/oakwood-commons/httpc/actions/workflows/test.yml/badge.svg)](https://github.com/oakwood-commons/httpc/actions/workflows/test.yml)
+[![CI](https://github.com/oakwood-commons/httpc/actions/workflows/ci.yaml/badge.svg)](https://github.com/oakwood-commons/httpc/actions/workflows/ci.yaml)
 [![codecov](https://codecov.io/gh/oakwood-commons/httpc/branch/main/graph/badge.svg)](https://codecov.io/gh/oakwood-commons/httpc)
 [![Go Reference](https://pkg.go.dev/badge/github.com/oakwood-commons/httpc.svg)](https://pkg.go.dev/github.com/oakwood-commons/httpc)
 
@@ -368,12 +368,14 @@ constructing many short-lived ones.
 
 ## Development
 
+Tasks are defined in [actions.yaml](actions.yaml) and executed with `scafctl`:
+
 ~~~bash
-task test          # Run tests
-task lint          # Run linter
-task bench         # Run benchmarks
-task coverage:html # Generate coverage report
-task ci            # Full CI pipeline
+scafctl run action test           # Run tests with -race and -shuffle=on
+scafctl run action lint           # Run linter
+scafctl run action bench          # Run benchmarks
+scafctl run action coverage-html  # Generate HTML coverage report
+scafctl run action ci             # Full local CI pipeline
 ~~~
 
 ## License

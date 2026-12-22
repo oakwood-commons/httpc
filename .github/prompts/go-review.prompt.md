@@ -6,7 +6,7 @@ Review the current Go code changes thoroughly. You MUST complete ALL phases belo
 
 ## Phase 1: Automated checks
 
-1. Run `go vet ./...` and `task lint`
+1. Run `go vet ./...` and `scafctl run action lint`
 2. Run `git diff --stat HEAD -- '*.go'` and `git status --short`
 3. Read the full diff for all changed files and full contents of new files
 4. Run `go test -coverprofile` on every changed package

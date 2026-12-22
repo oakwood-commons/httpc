@@ -6,38 +6,40 @@ Thank you for your interest in contributing!
 
 ### Prerequisites
 
-- Go 1.27.1+ (matching the `go` directive in `go.mod`)
-- [Task](https://taskfile.dev/) runner (`go install github.com/go-task/task/v3/cmd/task@latest`)
+- Go 1.27.5+ (matching the `go` directive in `go.mod`)
+- [scafctl](https://github.com/oakwood-commons/scafctl) CLI (executes tasks defined in root `actions.yaml`)
+- [golangci-lint](https://golangci-lint.run/) v2.15.0+
 
 ### Building
 
-```bash
-go build ./...
-```
+~~~bash
+scafctl run action build
+~~~
 
 ### Testing
 
-```bash
-go test ./...
-```
+~~~bash
+scafctl run action test
+~~~
 
 ### Full CI Pipeline
 
-```bash
-task ci
-```
+~~~bash
+scafctl run action ci
+~~~
 
 ### Linting
 
-```bash
-task lint
-```
+~~~bash
+scafctl run action lint
+~~~
 
 ### Formatting
 
-```bash
-task fmt
-```
+~~~bash
+gofmt -s -w .
+scafctl run action format-check
+~~~
 
 ## Commits
 
@@ -64,7 +66,7 @@ git commit -s -S -m "feat: add new feature"
 1. Fork the repository
 2. Create a feature branch from `main`
 3. Make your changes
-4. Ensure all tests pass: `task ci`
+4. Ensure all local checks pass: `scafctl run action ci`
 5. Submit a pull request
 
 ## Response Times
@@ -88,9 +90,9 @@ func BenchmarkMyFunction(b *testing.B) {
 
 Run benchmarks with:
 
-```bash
-task bench
-```
+~~~bash
+scafctl run action bench
+~~~
 
 ## Coordination with scafctl
 

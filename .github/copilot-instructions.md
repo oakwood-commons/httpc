@@ -1,5 +1,9 @@
 # httpc - Copilot Instructions
 
+<!-- copilot-review:start -->
+For pull request code review, follow the review contract in [`REVIEW.md`](../REVIEW.md) at the repo root. It is the single source of truth; do not duplicate it here.
+<!-- copilot-review:end -->
+
 Project context for GitHub Copilot. `AGENTS.md` at the repository root is the
 shared, tool-neutral version and goes into more depth; this file stays short
 and points there rather than keeping a second copy that drifts.
@@ -17,15 +21,19 @@ Production-ready HTTP client library for Go with built-in retries, caching, circ
 
 ## Build & Test Commands
 
-Use the task targets -- they pin the toolchain and the linters to the versions
-CI runs.
+Repository tasks are defined in root `actions.yaml` and executed with `scafctl`:
 
-```bash
-task build      # go build ./...
-task test       # unit tests, shuffled
-task lint       # golangci-lint, pinned version
-task ci         # the full local gate; matches what CI checks
-```
+~~~bash
+scafctl run action build         # go build ./...
+scafctl run action test          # unit tests with -race and -shuffle=on
+scafctl run action test-cover    # unit tests with atomic coverage into cover/cover.out
+scafctl run action format-check  # verify gofmt -s formatting
+scafctl run action lint          # golangci-lint run ./...
+scafctl run action lint-fix      # golangci-lint run --fix ./...
+scafctl run action bench         # Go benchmarks with allocation stats
+scafctl run action clean         # remove dist/, cover/, coverage.out
+scafctl run action ci            # full local gate: format-check, lint, test, build
+~~~
 
 ## Critical Rules
 

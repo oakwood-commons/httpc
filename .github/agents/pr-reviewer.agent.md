@@ -67,7 +67,7 @@ For each approved actionable comment, make the fix and report.
 
 ### Phase 4: Verify
 
-After all fixes: `go build ./...`, `go vet ./...`, `task test:e2e`
+After all fixes: `scafctl run action ci`
 
 ### Phase 5: Respond & Resolve
 

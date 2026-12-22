@@ -4,10 +4,10 @@ agent: "go-fixer"
 ---
 Diagnose and fix the current Go build errors:
 
-1. Run `go build ./...` to identify compilation errors
-2. Run `go vet ./...` to find vet warnings
+1. Run `scafctl run action build` to identify compilation errors
+2. Run `scafctl run action lint` to find vet and linter issues
 3. Apply minimal, surgical fixes -- don't refactor
-4. Run `go build ./...` again to verify
-5. Run `go test ./...` to ensure nothing broke
+4. Run `scafctl run action build` and `scafctl run action lint` again to verify
+5. Run `scafctl run action test` to ensure nothing broke
 
 Stop if the same error persists after 3 attempts or the fix requires architectural changes.
