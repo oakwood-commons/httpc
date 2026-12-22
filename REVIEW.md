@@ -92,6 +92,11 @@ Concretely, do not flag:
 - **Defensive guards for non-existent callers** -- input validation on internal
   paths with no external input, or nil checks where the value provably cannot
   be nil.
+- **Commit signing or `Signed-off-by:` trailers from sandbox `git` metadata** --
+  `CI / DCO` and GitHub commit verification validate real pull request commits
+  directly; isolated review sandboxes may synthesize unsigned local commits
+  without trailers, so do not judge commit signatures or DCO sign-off from
+  local `git show` or `git log` in a review container.
 
 ## Follow the implication
 

@@ -145,7 +145,7 @@ These are observable in the code; match them rather than inventing your own.
 ## Commits and PRs
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
-- Every commit must include both DCO sign-off (`-s`) and a cryptographic signature (`-S`): `git commit -s -S`.
+- Every commit pushed to GitHub must include both DCO sign-off (`-s`) and a cryptographic signature (`-S`): `git commit -s -S` (enforced on pull request commits by `CI / DCO` and GitHub commit verification; isolated review sandboxes may synthesize unsigned local commits).
 - Keep all code, comments, docs, and examples strictly public open-source content.
 - Required pull request checks are `CI / DCO`, `CI / Lint`, and `CI / Test` (via `.github/workflows/ci.yaml` calling `oakwood-commons/.github/.github/workflows/go-ci.yml@v1`).
 - Follow `REVIEW.md` for code review criteria.
