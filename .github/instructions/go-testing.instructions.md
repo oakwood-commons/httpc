@@ -15,13 +15,13 @@ applyTo: "**/*_test.go"
 
 ## Running the suite
 
-`task test` runs the unit tests with `-shuffle=on`, so an order-dependent test
-fails intermittently rather than consistently. A test that passes alone and
-fails in the suite is a bug in the test, not flakiness to retry past.
+`scafctl run action test` runs the unit tests with `-race` and `-shuffle=on`, so
+an order-dependent test fails intermittently rather than consistently. A test
+that passes alone and fails in the suite is a bug in the test, not flakiness to
+retry past.
 
-`task test:e2e` is a misleading name: it runs `vet`, `lint`, and the coverage
-profile. There is no separate end-to-end suite. `task ci` is the full local
-gate.
+`scafctl run action ci` is the full local gate (`format-check`, `lint`, `test`,
+and `build`).
 
 ## Race Detection
 
@@ -41,7 +41,7 @@ go test -cover ./...
 
 Codecov enforces **70% project** coverage (1% threshold) and **50% patch**
 coverage (5% threshold). Those numbers live in `codecov.yml`;
-`task coverage:check` applies the same 70% figure locally.
+`scafctl run action coverage-check` applies the same 70% figure locally.
 
 Treat them as floors, not targets. Security-critical code (`ssrf.go`,
 `circuitbreaker.go`) is held far higher in practice, and a new file with no

@@ -26,7 +26,7 @@ A clear and concise description of what actually happened.
 
 ## Environment
 
-- Go version: [e.g. 1.26.2]
+- Go version: [e.g. 1.27.5]
 - httpc version: [e.g. v0.1.0]
 - OS: [e.g. macOS 15, Ubuntu 24.04]
 

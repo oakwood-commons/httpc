@@ -3,10 +3,35 @@
 Guidance for AI coding agents working in this repository. Every major agent
 tool reads this file, so it is the single place for project-wide context.
 
-**How to build, test, and verify a change lives in the `httpc-dev-loop`
-skill** (`.opencode/skills/httpc-dev-loop/SKILL.md`), not here. Read it before
-running any command. This file covers what the project *is*; that one covers
-how work gets done in it.
+**How to build, test, and verify a change lives in root `actions.yaml` and the
+`httpc-dev-loop` skill** (`.opencode/skills/httpc-dev-loop/SKILL.md`). Read it
+before running any command.
+
+## Commands
+
+Repository tasks live in root `actions.yaml`. Run them with `scafctl run action <name>`:
+
+~~~bash
+scafctl run action build            # Compile all packages (go build ./...)
+scafctl run action test             # Run unit tests with -race and -shuffle=on
+scafctl run action test-cover       # Run tests with atomic coverage into cover/cover.out
+scafctl run action coverage-report  # Print function-level coverage summary
+scafctl run action coverage-html    # Generate HTML coverage report at cover/coverage.html
+scafctl run action coverage-check   # Verify total coverage >= 70.0%
+scafctl run action format-check     # Fail if any Go file needs gofmt -s
+scafctl run action lint             # Run golangci-lint run ./...
+scafctl run action lint-fix         # Run golangci-lint run --fix ./...
+scafctl run action vulncheck        # Run govulncheck ./...
+scafctl run action bench            # Run benchmarks with memory allocation stats
+scafctl run action clean            # Remove dist/, cover/, coverage.out
+scafctl run action ci               # Full local gate: format-check, lint, test, build
+~~~
+
+Validate `actions.yaml` after editing:
+
+~~~bash
+scafctl validate -f actions.yaml
+~~~
 
 ## What this is
 
@@ -116,3 +141,11 @@ These are observable in the code; match them rather than inventing your own.
   generated from commits.
 - **`httpc` is the HTTP client for `scafctl`.** A breaking public-API change
   needs coordination with that project -- see `CONTRIBUTING.md`.
+
+## Commits and PRs
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+- Every commit pushed to GitHub must include both DCO sign-off (`-s`) and a cryptographic signature (`-S`): `git commit -s -S` (enforced on pull request commits by `CI / DCO` and GitHub commit verification; isolated review sandboxes may synthesize unsigned local commits).
+- Keep all code, comments, docs, and examples strictly public open-source content.
+- Required pull request checks are `CI / DCO`, `CI / Lint`, and `CI / Test` (via `.github/workflows/ci.yaml` calling `oakwood-commons/.github/.github/workflows/go-ci.yml@v1`).
+- Follow `REVIEW.md` for code review criteria.

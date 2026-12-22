@@ -4,9 +4,9 @@ agent: "go-fixer"
 ---
 Run the Go test suite and report results:
 
-1. Run `go test -race -count=1 ./...` -- report any failures
-2. Run `go test -coverprofile=coverage.out ./...` -- check coverage
-3. Run `go tool cover -func=coverage.out | tail -1` -- report total coverage
+1. Run `scafctl run action test` -- report any failures
+2. Run `scafctl run action coverage-report` -- check function and total coverage from `cover/cover.out`
+3. Run `scafctl run action coverage-check` -- confirm total coverage meets the 70% floor
 4. If failures exist, diagnose root cause and suggest fixes
 5. Identify functions with coverage below 70%
 
